@@ -32,8 +32,8 @@ h1{font-size:30px;font-weight:900;letter-spacing:-.01em;line-height:1.1;margin-t
 
 /* ---------- Navegación entre calculadoras ---------- */
 nav.pages{background:var(--negro);border-top:1px solid var(--g1);}
-.pages-inner{max-width:1360px;margin:0 auto;padding:0 32px;display:flex;gap:4px;}
-.page-tab{font-family:var(--font-marca);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);
+.pages-inner{max-width:1360px;margin:0 auto;padding:0 32px;display:flex;gap:4px;overflow-x:auto;}
+.page-tab{font-family:var(--font-marca);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);white-space:nowrap;
   background:none;border:none;border-bottom:3px solid transparent;padding:14px 18px 12px;cursor:pointer;transition:color .15s,border-color .15s;}
 .page-tab:hover{color:var(--blanco);}
 .page-tab.active{color:var(--blanco);border-bottom-color:var(--blanco);}
@@ -118,6 +118,47 @@ main{max-width:1360px;margin:0 auto;padding:28px 32px 48px;}
 .page.mode-sgr tr.only-sgr{display:table-row;}
 .page.mode-usd .total-sec.only-usd{display:flex;}
 
+/* ---------- Contador de días ---------- */
+.field input[type="date"]{min-height:42px;cursor:pointer;}
+.field-wide{grid-column:1 / -1;}
+.link-inline{margin-top:6px;}
+.dias-msg{font-size:12px;font-weight:600;color:var(--negro);background:var(--g5);border-left:3px solid var(--negro);padding:10px 12px;margin-bottom:18px;}
+.dias-msg[hidden]{display:none;}
+.dias-range{font-size:12px;color:var(--g2);margin-bottom:14px;line-height:1.5;}
+.dias-range b{color:var(--negro);font-weight:600;}
+.total.total-top{margin-top:0;margin-bottom:18px;}
+.total.total-top span:last-child{font-size:28px;}
+.send-plazo{margin-top:22px;padding-top:18px;border-top:1px solid var(--g4);}
+.send-plazo .s-label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);margin-bottom:10px;}
+.send-plazo .s-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn:disabled{border-color:var(--g4);color:var(--g3);background:var(--blanco);cursor:not-allowed;}
+
+/* ---------- Lote de valores ---------- */
+.stack{display:grid;gap:28px;}
+.stack>*{min-width:0;}
+.inputs.inputs-4{grid-template-columns:repeat(4,1fr);margin-bottom:0;}
+.table-wrap{overflow-x:auto;}
+.lote-table{width:100%;min-width:1040px;border-collapse:collapse;font-size:14px;}
+.lote-table th{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);text-align:left;padding:0 6px 10px;border-bottom:1px solid var(--g4);white-space:nowrap;vertical-align:bottom;}
+.lote-table td{padding:7px 6px;border-bottom:1px solid var(--g4);vertical-align:middle;}
+.lote-table th.r,.lote-table td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.lote-table td.n{color:var(--g2);font-size:12px;font-weight:600;width:28px;}
+.lote-table td.strong{font-weight:700;}
+.lote-table .cell-input{padding:8px 10px;font-size:14px;min-width:0;}
+.lote-table .cell-input.money{text-align:right;}
+.lote-table .cell-input.invalid{background:var(--g5);border-color:var(--negro);}
+.lote-table.mode-fecha .in-dias,.lote-table.mode-dias .in-fecha{display:none;}
+.lote-table td.acts{white-space:nowrap;text-align:right;width:74px;}
+.seg{display:inline-flex;border:1px solid var(--negro);margin-left:8px;vertical-align:middle;}
+.seg button{font-family:var(--font-marca);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:none;background:var(--blanco);color:var(--negro);cursor:pointer;}
+.seg button.on{background:var(--negro);color:var(--blanco);}
+.icon-btn{width:30px;height:30px;border:1px solid var(--g3);background:var(--blanco);color:var(--negro);font-size:15px;line-height:1;cursor:pointer;font-family:var(--font-marca);}
+.icon-btn:hover{background:var(--negro);color:var(--blanco);border-color:var(--negro);}
+.lote-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--g2);line-height:1.5;}
+.feriados-txt{width:100%;min-height:220px;font-family:var(--font-marca);font-size:13px;font-weight:400;line-height:1.6;padding:12px;border:1px solid var(--g3);border-radius:0;outline:none;resize:vertical;font-variant-numeric:tabular-nums;color:var(--negro);background:var(--blanco);}
+.feriados-txt:focus{border-color:var(--negro);box-shadow:0 0 0 1px var(--negro);}
+.params-foot.between{justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--g2);}
+
 /* ---------- Diálogo de impresión ---------- */
 .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;}
 .modal-back[hidden]{display:none;}
@@ -158,6 +199,7 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
 @media (max-width:1040px){
   .grid{grid-template-columns:1fr;}
   .params-grid{grid-template-columns:repeat(2,1fr);}
+  .inputs.inputs-4{grid-template-columns:repeat(2,1fr);}
 }
 @media (max-width:640px){
   .header-inner{flex-direction:column;align-items:flex-start;gap:20px;padding:22px 16px;}
@@ -169,11 +211,12 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   .opbar .field{min-width:0;flex:1 1 100%;}
   .opbar-actions{margin-left:0;}
   .card-head,.card-body{padding-left:16px;padding-right:16px;}
-  .inputs{grid-template-columns:1fr;}
+  .inputs,.inputs.inputs-4{grid-template-columns:1fr;}
   .kpis{grid-template-columns:1fr;}
   .kpi .k-label{min-height:0;}
   .params-grid{grid-template-columns:1fr;}
   .total span:last-child{font-size:18px;}
+  .total.total-top span:last-child{font-size:22px;}
   .breakdown .cell-input{width:110px;}
   .page.mode-usd .breakdown td.ars,.page.mode-usd .breakdown th.ars{display:none;}
 }
@@ -184,7 +227,7 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   html,body{background:#fff;min-height:0;}
   .print-only{display:inline;}
-  nav.pages,.opbar-actions,details.params,.opbar .field,.modal-back{display:none !important;}
+  nav.pages,.opbar-actions,details.params,.opbar .field,.modal-back,.send-plazo,.link-inline{display:none !important;}
 
   /* Header */
   .header-inner{max-width:none;padding:18px 24px;gap:24px;}
@@ -205,6 +248,7 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   .card-body{flex:1;display:flex;flex-direction:column;padding:11px 16px 14px;}
   .card-body .breakdown{flex:0 0 auto;}
   .card-body .total{margin-top:auto;}
+  .card-body .total.total-top{margin-top:0;}
   .card-head{padding:11px 16px 9px;border-bottom-width:2px;}
   .card-head h2{font-size:15px;}
   .card-head .role{font-size:8px;}
@@ -220,6 +264,7 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   .field .suffix{position:static;transform:none;font-size:8px;margin-left:4px;}
   .field .prefix{position:static;transform:none;font-size:8px;margin-right:4px;}
   .check{font-size:9px;padding:2px 0 !important;}
+  .field input[type="date"]{min-height:0;}
 
   /* Desglose */
   .breakdown{font-size:11.5px;margin-bottom:10px;}
@@ -242,6 +287,16 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   .kpi .k-label{font-size:7.5px;min-height:0;}
   .kpi .k-label br{display:none;}
   .kpi .k-value{font-size:18px;margin-top:4px;}
+
+  /* Lote de valores */
+  .stack{gap:12px;}
+  .inputs.inputs-4{grid-template-columns:repeat(4,1fr);margin-bottom:0;border-bottom:none;padding-bottom:0;}
+  .table-wrap{overflow:visible;}
+  .lote-table{min-width:0;font-size:10.5px;}
+  .lote-table th{font-size:7.5px;padding:0 4px 5px;}
+  .lote-table td{padding:4px;}
+  .lote-table .cell-input{font-size:10.5px;height:auto;line-height:inherit;}
+  .lote-table .acts,.lote-foot,.seg{display:none !important;}
 
   /* Una sola tarjeta (vendedor o comprador) */
   body.print-vendedor .card-comp,body.print-comprador .card-vend{display:none !important;}
@@ -334,10 +389,18 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
       foot:"Descuento racional: Precio = Monto / (1 + TNA × plazo / 365). CF del período = (Monto − Neto cobrado) / Monto; CFT = (1 + CF)<sup>365/plazo</sup> − 1. En los pagarés hard dólar, los costos se liquidan en pesos al tipo de cambio ingresado. Simulación de carácter indicativo, sujeta a condiciones de mercado al momento de la concertación. No constituye oferta ni asesoramiento." }
   ];
 
+  /* Herramientas: pestañas que no usan el motor de descuento */
+  var DIAS = { key:"dias", tab:"Contador de días",
+    title:"Contador de días entre fechas", subtitle:"Días corridos y hábiles, semanas, meses y años" };
+  var LOTE = { key:"lote", tab:"Lote de valores",
+    title:"Descuento de lote de valores", subtitle:"Cheques, pagarés y facturas: fecha de cobro, plazo y neto estimado por valor" };
+  var ALL_PAGES = PAGES.concat([LOTE, DIAS]);
+
   /* =====================================================================
      UTILIDADES
      ===================================================================== */
   var fmt2 = new Intl.NumberFormat("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  var fmt0 = new Intl.NumberFormat("es-AR",{maximumFractionDigits:0});
   function $(id){ return document.getElementById(id); }
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function pct(x){ return isFinite(x) ? fmt2.format(x*100)+"%" : "—"; }
@@ -616,13 +679,546 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   }
 
   /* =====================================================================
+     CONTADOR DE DÍAS ENTRE FECHAS
+     Convención: sin "incluir fecha inicial" se cuenta el intervalo
+     (inicial, final]; con la opción marcada, [inicial, final] (+1 día).
+     Las fechas se manejan en UTC para que no influya el huso horario.
+     ===================================================================== */
+  var DAY = 86400000;
+  var DOW = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  function parseISO(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if(!m) return null;
+    var t = Date.UTC(+m[1], +m[2]-1, +m[3]), d = new Date(t);
+    return (d.getUTCFullYear()===+m[1] && d.getUTCMonth()===+m[2]-1 && d.getUTCDate()===+m[3] && +m[1]>=1900) ? t : null;
+  }
+  function todayISO(){ var n = new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
+  function fechaLarga(t){ var d = new Date(t); return DOW[d.getUTCDay()]+" "+("0"+d.getUTCDate()).slice(-2)+"/"+("0"+(d.getUTCMonth()+1)).slice(-2)+"/"+d.getUTCFullYear(); }
+  // Cuenta, entre desde y hasta (ambos inclusive), los días cuyo día de semana cumple ok(dow)
+  function contarDias(desde, hasta, ok){
+    if(hasta<desde) return 0;
+    var n = Math.round((hasta-desde)/DAY)+1, semanas = Math.floor(n/7), resto = n%7, porSemana = 0, i, extra = 0;
+    for(i=0;i<7;i++) if(ok(i)) porSemana++;
+    var dow = new Date(desde).getUTCDay();
+    for(i=0;i<resto;i++) if(ok((dow+i)%7)) extra++;
+    return semanas*porSemana + extra;
+  }
+  function diasEnMes(y, m){ return new Date(Date.UTC(y, m+1, 0)).getUTCDate(); }
+  // Diferencia calendario entre a y b (b >= a): meses completos + días restantes
+  function difCalendario(a, b){
+    var A = new Date(a), B = new Date(b);
+    var meses = (B.getUTCFullYear()-A.getUTCFullYear())*12 + (B.getUTCMonth()-A.getUTCMonth());
+    function sumar(n){
+      var y = A.getUTCFullYear(), m = A.getUTCMonth()+n;
+      y += Math.floor(m/12); m = ((m%12)+12)%12;
+      return Date.UTC(y, m, Math.min(A.getUTCDate(), diasEnMes(y,m)));
+    }
+    if(sumar(meses)>b) meses--;
+    var ancla = sumar(meses), dias = Math.round((b-ancla)/DAY), an = new Date(ancla);
+    return {meses:meses, dias:dias, base:diasEnMes(an.getUTCFullYear(), an.getUTCMonth())};
+  }
+  function plural(n, uno, varios){ return fmt0.format(n)+" "+(n===1?uno:varios); }
+
+  /* =====================================================================
+     FERIADOS Y DÍAS HÁBILES
+     Lista editable (se guarda en este navegador). Por defecto se genera
+     con la Ley 27.399 para 2026-2035 más los días no laborables con
+     fines turísticos ya publicados.
+     ===================================================================== */
+  var FER_STORE = "dracma-feriados-v1", FER_DESDE = 2026, FER_HASTA = 2035;
+  var PUENTES = { 2026:[[3,23],[7,10],[12,7]] };   // día no laborable con fines turísticos
+  var feriados = {set:{}, list:[], malas:0};
+  var onFeriados = [];
+  function iso(t){ return new Date(t).toISOString().slice(0,10); }
+  function dmy(t){ var d = new Date(t); return ("0"+d.getUTCDate()).slice(-2)+"/"+("0"+(d.getUTCMonth()+1)).slice(-2)+"/"+d.getUTCFullYear(); }
+  function parseDMY(s){
+    var m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/.exec(String(s).trim());
+    if(!m) return parseISO(String(s).trim());
+    var y = +m[3]; if(y<100) y += 2000;
+    return parseISO(y+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2));
+  }
+  function pascua(y){
+    var a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4, f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3),
+        h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451),
+        mes=Math.floor((h+l-7*m+114)/31), dia=((h+l-7*m+114)%31)+1;
+    return Date.UTC(y, mes-1, dia);
+  }
+  function feriadosDefault(){
+    var out = [];
+    function add(t, nombre){ out.push([t, nombre]); }
+    // Trasladables: martes/miércoles pasan al lunes anterior; jueves/viernes, al lunes siguiente
+    function tras(y, m, d, nombre){
+      var t = Date.UTC(y, m-1, d), w = new Date(t).getUTCDay();
+      if(w===2) t -= DAY; else if(w===3) t -= 2*DAY; else if(w===4) t += 4*DAY; else if(w===5) t += 3*DAY;
+      add(t, nombre);
+    }
+    for(var y=FER_DESDE; y<=FER_HASTA; y++){
+      var p = pascua(y);
+      add(Date.UTC(y,0,1), "Año Nuevo");
+      add(p-48*DAY, "Carnaval"); add(p-47*DAY, "Carnaval");
+      add(Date.UTC(y,2,24), "Día de la Memoria");
+      add(Date.UTC(y,3,2), "Día del Veterano y de los Caídos en Malvinas");
+      add(p-3*DAY, "Jueves Santo (no laborable)"); add(p-2*DAY, "Viernes Santo");
+      add(Date.UTC(y,4,1), "Día del Trabajador");
+      add(Date.UTC(y,4,25), "Revolución de Mayo");
+      tras(y,6,17, "Paso a la Inmortalidad de Güemes");
+      add(Date.UTC(y,5,20), "Paso a la Inmortalidad de Belgrano");
+      add(Date.UTC(y,6,9), "Día de la Independencia");
+      tras(y,8,17, "Paso a la Inmortalidad de San Martín");
+      tras(y,10,12, "Día del Respeto a la Diversidad Cultural");
+      tras(y,11,20, "Día de la Soberanía Nacional");
+      add(Date.UTC(y,11,8), "Inmaculada Concepción");
+      add(Date.UTC(y,11,25), "Navidad");
+      (PUENTES[y]||[]).forEach(function(x){ add(Date.UTC(y,x[0]-1,x[1]), "Día no laborable con fines turísticos"); });
+    }
+    out.sort(function(a,b){ return a[0]-b[0]; });
+    return out.map(function(x){ return dmy(x[0])+"  "+x[1]; }).join("\n");
+  }
+  function setFeriados(texto){
+    var set = {}, list = [], malas = 0;
+    String(texto).split(/\r?\n/).forEach(function(linea){
+      var s = linea.trim(); if(!s) return;
+      var t = parseDMY(s.split(/\s+/)[0]);
+      if(t===null){ malas++; return; }
+      if(!set[t]){ set[t] = true; list.push(t); }
+    });
+    list.sort(function(a,b){ return a-b; });
+    feriados = {set:set, list:list, malas:malas};
+  }
+  function feriadosTexto(){
+    var s = null; try{ s = localStorage.getItem(FER_STORE); }catch(e){}
+    return (s!==null && s.trim()!=="") ? s : feriadosDefault();
+  }
+  setFeriados(feriadosTexto());
+  function esHabil(t, conSabado){
+    var w = new Date(t).getUTCDay();
+    return w!==0 && (w!==6 || !!conSabado) && !feriados.set[t];
+  }
+  function sigHabil(t){ while(!esHabil(t)) t += DAY; return t; }
+  function sumarHabiles(t, n){ for(var i=0;i<n;i++) t = sigHabil(t+DAY); return t; }
+  // Feriados entre desde y hasta (inclusive) cuyo día de semana cumple ok(dow)
+  function feriadosEntre(desde, hasta, ok){
+    var n = 0;
+    feriados.list.forEach(function(t){ if(t>=desde && t<=hasta && ok(new Date(t).getUTCDay())) n++; });
+    return n;
+  }
+  function feriadosPanel(id){
+    return '<details class="params" id="'+id+'"><summary>Feriados y días no hábiles</summary><div class="params-body">'
+      + '<p>Una fecha por línea (dd/mm/aaaa); el texto que sigue a la fecha es solo descriptivo. La lista se usa para la fecha de cobro del lote y para los días hábiles del contador, y se guarda en este navegador. Viene cargada con los feriados nacionales '+FER_DESDE+'–'+FER_HASTA+' según la Ley 27.399 y los días no laborables con fines turísticos de 2026; los de años siguientes hay que agregarlos cuando se publiquen, igual que cualquier otro día sin actividad bancaria (por ejemplo, el 6/11, Día del Bancario).</p>'
+      + '<textarea class="feriados-txt" spellcheck="false" aria-label="Lista de feriados"></textarea>'
+      + '<div class="params-foot between"><span class="feriados-info"></span><button class="btn feriados-reset" type="button">Restaurar lista por defecto</button></div>'
+      + '</div></details>';
+  }
+  function initFeriadosPanels(){
+    var areas = document.querySelectorAll(".feriados-txt");
+    function info(){
+      var txt = fmt0.format(feriados.list.length)+" fechas cargadas"+(feriados.list.length ? " · del "+dmy(feriados.list[0])+" al "+dmy(feriados.list[feriados.list.length-1]) : "")
+              + (feriados.malas ? " · "+feriados.malas+" línea(s) sin fecha válida, se ignoran" : "");
+      Array.prototype.forEach.call(document.querySelectorAll(".feriados-info"), function(e){ e.textContent = txt; });
+    }
+    function aplicar(texto, origen){
+      setFeriados(texto);
+      Array.prototype.forEach.call(areas, function(a){ if(a!==origen) a.value = texto; });
+      info(); onFeriados.forEach(function(f){ f(); });
+    }
+    var inicial = feriadosTexto();
+    Array.prototype.forEach.call(areas, function(a){
+      a.value = inicial;
+      a.addEventListener("input", function(){ try{ localStorage.setItem(FER_STORE, a.value); }catch(e){} aplicar(a.value, a); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".feriados-reset"), function(b){
+      b.addEventListener("click", function(){ try{ localStorage.removeItem(FER_STORE); }catch(e){} aplicar(feriadosDefault(), null); });
+    });
+    info();
+  }
+
+  /* =====================================================================
+     LOTE DE VALORES
+     Varias filas (cheques, pagarés o facturas) con las mismas condiciones.
+     Fecha de cobro = vencimiento llevado al día hábil siguiente si cae en
+     fin de semana o feriado (*), más los días hábiles de acreditación.
+     Plazo = días corridos entre la fecha de operación y la de cobro.
+     Usa los parámetros guardados en la calculadora de cada instrumento.
+     ===================================================================== */
+  var LOTE_MAX = 100;
+  function buildLote(){
+    var opts = PAGES.map(function(cfg){
+      return '<optgroup label="'+esc(cfg.tab)+'">'+Object.keys(cfg.types).map(function(t){
+        return '<option value="'+cfg.key+':'+t+'"'+(cfg.key==="cpd" && t===cfg.defaultType?" selected":"")+'>'+esc(cfg.types[t].nombre)+'</option>'; }).join("")+'</optgroup>';
+    }).join("");
+    function r(cls, label, id, hintId){ return '<tr class="'+cls+'"><td>'+label+(hintId?'<span class="hint" id="'+hintId+'"></span>':"")+'</td><td class="r" id="'+id+'">—</td></tr>'; }
+
+    var cond = '<section class="card"><div class="card-head"><h2>Condiciones del lote</h2><span class="role">Aplican a todos los valores</span></div><div class="card-body">'
+      + '<div class="inputs inputs-4">'
+      + '<div class="field"><label for="lote-op">Fecha de operación</label><input type="date" id="lote-op" min="1900-01-01" max="2999-12-31"></div>'
+      + numField("lote-tasa", "Tasa", "", {suffix:"TNA %"})
+      + numField("lote-com", "Comisión DRACMA", "", {suffix:"TNA %"})
+      + numField("lote-comdir", "Comisión DRACMA directa", "f-comdir", {suffix:"%"})
+      + numField("lote-sgr", "Comisión SGR", "only-sgr", {suffix:"TNA %", hint:"* Sujeto a la comisión de cada SGR"})
+      + numField("lote-sgrdir", "Comisión SGR directa", "only-sgr", {suffix:"%"})
+      + numField("lote-tc", "Tipo de cambio", "only-usd", {money:true, suffix:"ARS / USD"})
+      + numField("lote-clearing", "Acreditación", "", {int:true, suffix:"DÍAS HÁB.", hint:"Días hábiles entre el vencimiento y el cobro"})
+      + numField("lote-iibb", "Ret. IIBB s/ precio (Córdoba)", "f-iibb", {value:"0,01", suffix:"%",
+            extra:'<label class="check"><input type="checkbox" id="lote-iibb-on"> Aplica retención (según comitente)</label>'})
+      + '</div></div></section>';
+
+    var tabla = '<section class="card"><div class="card-head"><h2>Valores del lote</h2><span class="role" id="lote-count"></span></div><div class="card-body">'
+      + '<div class="table-wrap"><table class="lote-table mode-fecha" id="lote-table"><thead><tr>'
+      + '<th>#</th><th style="width:20%">Librador / emisor</th><th style="width:16%">CUIT</th><th class="r" style="width:16%">Valor nominal (<span class="cur">$</span>)</th>'
+      + '<th style="width:17%">Vencimiento<span class="seg" role="group" aria-label="Cargar vencimiento por"><button type="button" class="on" data-modo="fecha">Fecha</button><button type="button" data-modo="dias">Días</button></span></th>'
+      + '<th class="r">Cobro estimado</th><th class="r">Plazo</th><th class="r">Neto estimado</th><th class="acts"></th>'
+      + '</tr></thead><tbody id="lote-rows"></tbody></table></div>'
+      + '<div class="lote-foot"><button class="btn" id="lote-add" type="button">+ Agregar fila</button>'
+      + '<span>Se pueden pegar columnas desde Excel (librador, CUIT, nominal, vencimiento). El asterisco (*) indica que el vencimiento pasa al siguiente día hábil por fin de semana o feriado.</span></div>'
+      + '</div></section>';
+
+    var desglose = '<section class="card"><div class="card-head"><h2>Desglose del lote</h2><span class="role">Empresa</span></div><div class="card-body">'
+      + '<table class="breakdown"><tr><th>Concepto</th><th class="cur">$</th></tr>'
+      + r("strong", "Valor nominal total", "lote-r-nominal")
+      + r("", "Descuento", "lote-r-desc")
+      + r("strong", "Precio (valor actual)", "lote-r-precio")
+      + r("", "Ret. IIBB s/ precio", "lote-r-iibb")
+      + r("only-sgr", "Comisión SGR", "lote-r-sgr")
+      + r("sub only-sgr", "IVA Comisión SGR", "lote-r-ivasgr")
+      + r("", "Comisión DRACMA", "lote-r-com", "lote-r-com-hint")
+      + r("sub", "IVA Comisión DRACMA", "lote-r-ivacom")
+      + r("", "Derecho de Mercado", "lote-r-dm")
+      + r("sub", "IVA Derecho de Mercado", "lote-r-ivadm")
+      + '</table></div></section>';
+
+    var resultado = '<section class="card"><div class="card-head"><h2>Resultado</h2><span class="role">Neto estimado</span></div><div class="card-body">'
+      + '<div class="total total-top"><span>Monto a cobrar por Empresa</span><span id="lote-r-neto">—</span></div>'
+      + '<div class="total-sec only-usd" style="margin-top:-18px;margin-bottom:18px"><span>Total de costos a liquidar en pesos</span><span id="lote-r-costos-ars">—</span></div>'
+      + '<div class="kpis" style="margin-top:0"><div class="kpi"><div class="k-label">Plazo promedio <br>ponderado</div><div class="k-value" id="lote-k-plazo">—</div></div>'
+      + '<div class="kpi"><div class="k-label">CFT anual <br>(TEA)</div><div class="k-value" id="lote-k-tea">—</div></div>'
+      + '<div class="kpi"><div class="k-label">TNA <br>equivalente</div><div class="k-value" id="lote-k-tna">—</div></div></div>'
+      + '</div></section>';
+
+    return '<section class="page" id="page-lote">'
+      + '<div class="opbar"><div class="opbar-inner">'
+      + '<div class="field"><label for="lote-tipo">Instrumento</label><select id="lote-tipo">'+opts+'</select></div>'
+      + '<div class="op-badge"><span class="print-only">Operación: <b id="lote-tipo-print"></b> · </span>Moneda: <b id="lote-moneda"></b></div>'
+      + '<div class="opbar-actions"><button class="btn" id="lote-btn-reset" type="button">Restablecer</button><button class="btn primary" id="lote-btn-print" type="button">Imprimir / PDF</button></div>'
+      + '</div></div>'
+      + '<main><div class="stack">'+cond+tabla+'<div class="grid">'+desglose+resultado+'</div></div>'+feriadosPanel("lote-feriados")+'</main>'
+      + '<footer><p>Descuento racional por valor: Precio = Nominal / (1 + TNA × plazo / 365), con plazo en días corridos desde la fecha de operación hasta la fecha de cobro estimada. Se aplican los parámetros (IVA, retención de IIBB, derecho de mercado y comisión mínima) guardados en la calculadora del instrumento elegido; la comisión mínima se aplica por valor. No incluye el IVA sobre el descuento (percepción RG 1603), que depende del comprador. Simulación de carácter indicativo, sujeta a condiciones de mercado al momento de la concertación. No constituye oferta ni asesoramiento.</p>'
+      + '<div class="logo-box" style="height:20px;max-width:none"><img class="logo-img" src="'+LOGO_LIGHT+'" alt="Dracma Investments"></div></footer>'
+      + '</section>';
+  }
+
+  function initLote(){
+    var page = $("page-lote"), sel = $("lote-tipo"), opEl = $("lote-op"), table = $("lote-table"), tbody = $("lote-rows");
+    var COLS = ["lib","cuit","nom","venc"];
+    function ctx(){
+      var parts = sel.value.split(":"), cfg = PAGES.filter(function(p){ return p.key===parts[0]; })[0];
+      return {cfg:cfg, p:loadParams(cfg.store, cfg.types)[parts[1]]};
+    }
+    function modo(){ return table.classList.contains("mode-dias") ? "dias" : "fecha"; }
+    function q(tr, col){ return tr.querySelector('[data-col="'+col+'"]'); }
+    function out(tr, name, txt){ tr.querySelector('[data-out="'+name+'"]').textContent = txt; }
+    function nRows(){ return tbody.children.length; }
+
+    // --- Vencimiento: la fecha es el dato; los días se derivan de la fecha de operación ---
+    function diasDesdeFecha(tr){
+      var op = parseISO(opEl.value), v = parseISO(q(tr,"venc").value);
+      q(tr,"dias").value = (op!==null && v!==null) ? String(Math.round((v-op)/DAY)) : "";
+    }
+    function fechaDesdeDias(tr){
+      var op = parseISO(opEl.value), s = q(tr,"dias").value.trim(), n = /^\d{1,5}$/.test(s) ? +s : NaN;
+      q(tr,"venc").value = (op!==null && !isNaN(n)) ? iso(op+n*DAY) : "";
+    }
+    function setVenc(tr, texto){
+      var s = String(texto).trim(); if(s==="") return;
+      if(/^\d{1,5}$/.test(s)){ q(tr,"dias").value = s; fechaDesdeDias(tr); }
+      else { var t = parseDMY(s); if(t!==null){ q(tr,"venc").value = iso(t); diasDesdeFecha(tr); } }
+    }
+
+    function addRow(data, after){
+      if(nRows()>=LOTE_MAX) return null;
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="n"></td>'
+        + '<td><input class="cell-input" data-col="lib" placeholder="Empresa emisora" aria-label="Librador o emisor"></td>'
+        + '<td><input class="cell-input" data-col="cuit" inputmode="numeric" placeholder="00-00000000-0" aria-label="CUIT"></td>'
+        + '<td><input class="cell-input money" data-col="nom" inputmode="decimal" placeholder="0,00" aria-label="Valor nominal"></td>'
+        + '<td><input class="cell-input in-fecha" type="date" data-col="venc" min="1900-01-01" max="2999-12-31" aria-label="Fecha de vencimiento">'
+        + '<input class="cell-input in-dias" data-col="dias" inputmode="numeric" placeholder="días" aria-label="Días al vencimiento"></td>'
+        + '<td class="r" data-out="cobro">—</td><td class="r" data-out="plazo">—</td><td class="r strong" data-out="neto">—</td>'
+        + '<td class="acts"><button class="icon-btn" type="button" data-act="dup" title="Duplicar fila" aria-label="Duplicar fila">⧉</button> <button class="icon-btn" type="button" data-act="del" title="Eliminar fila" aria-label="Eliminar fila">×</button></td>';
+      if(data){ ["lib","cuit","nom","venc","dias"].forEach(function(c){ if(data[c]!=null) q(tr,c).value = data[c]; }); }
+      if(after && after.nextSibling) tbody.insertBefore(tr, after.nextSibling); else tbody.appendChild(tr);
+      return tr;
+    }
+    function rowData(tr){ var d = {}; ["lib","cuit","nom","venc","dias"].forEach(function(c){ d[c] = q(tr,c).value; }); return d; }
+
+    function render(){
+      var c = ctx(), cfg = c.cfg, p = c.p, usd = p.moneda==="USD";
+      function money(x){ var y = Math.abs(x)<0.005 ? 0 : x; return (usd ? "USD " : "$ ")+fmt2.format(y); }
+      page.classList.toggle("mode-usd", usd);
+      page.classList.toggle("mode-sgr", !!p.sgr);
+      Array.prototype.forEach.call(page.querySelectorAll(".cur"), function(e){ e.textContent = usd ? "USD" : "$"; });
+      page.querySelector(".f-comdir").hidden = !cfg.comDir;
+      page.querySelector(".f-iibb").hidden = cfg.iibb!=="check";
+      setText("lote-moneda", usd ? "Dólares (USD)" : "Pesos (ARS)");
+      setText("lote-tipo-print", p.nombre);
+
+      var op = parseISO(opEl.value);
+      opEl.classList.toggle("invalid", op===null);
+      var tasa = val("lote-tasa"), com = val("lote-com"), comDir = cfg.comDir ? val("lote-comdir") : 0;
+      var sgrT = p.sgr ? val("lote-sgr") : 0, sgrD = p.sgr ? val("lote-sgrdir") : 0, tc = usd ? val("lote-tc") : 0;
+      var clearing = Math.min(Math.round(val("lote-clearing")), 30);
+      var iibbPct = cfg.iibb==="check" ? ($("lote-iibb-on").checked ? val("lote-iibb") : 0) : p.iibb;
+
+      var T = {n:0, M:0, desc:0, precio:0, iibb:0, sgr:0, ivaSgr:0, com:0, ivaCom:0, dm:0, ivaDm:0, neto:0, Md:0, minimos:0};
+      Array.prototype.forEach.call(tbody.children, function(tr, i){
+        tr.querySelector(".n").textContent = String(i+1);
+        var nomEl = q(tr,"nom"), M = parseNum(nomEl.value), bad = isNaN(M) || M<0;
+        nomEl.classList.toggle("invalid", bad); if(bad) M = 0;
+        var venc = parseISO(q(tr,"venc").value), d = 0, vencido = false;
+        if(op!==null && venc!==null){
+          if(venc<=op){ vencido = true; out(tr,"cobro","Vencido"); out(tr,"plazo","—"); }
+          else {
+            var vh = sigHabil(venc), cobro = sumarHabiles(vh, clearing);
+            d = Math.round((cobro-op)/DAY);
+            out(tr,"cobro", dmy(cobro)+(vh!==venc ? " *" : ""));
+            out(tr,"plazo", plural(d,"día","días"));
+          }
+        } else { out(tr,"cobro","—"); out(tr,"plazo","—"); }
+        q(tr,"venc").classList.toggle("invalid", vencido); q(tr,"dias").classList.toggle("invalid", vencido);
+        if(!(M>0 && d>0)){ out(tr,"neto","—"); return; }
+
+        var r = descuento(M, tasa, d);
+        var iibb = r.precio*iibbPct/100;
+        var sgr = M*sgrT/100*d/365 + M*sgrD/100, ivaSgr = sgr*p.iva/100;
+        var comBase = M*com/100*d/365 + M*comDir/100, comision = Math.max(comBase, p.minVend), ivaCom = comision*p.iva/100;
+        var dm = derechoMercado(r.precio, p.dmVend, d, p.dmTope), ivaDm = dm*p.iva/100;
+        var neto = r.precio - (iibb + sgr + ivaSgr + comision + ivaCom + dm + ivaDm);
+        out(tr,"neto", money(neto));
+        T.n++; T.M += M; T.desc += r.desc; T.precio += r.precio; T.iibb += iibb; T.sgr += sgr; T.ivaSgr += ivaSgr;
+        T.com += comision; T.ivaCom += ivaCom; T.dm += dm; T.ivaDm += ivaDm; T.neto += neto; T.Md += M*d;
+        if(comBase<p.minVend) T.minimos++;
+      });
+
+      setText("lote-count", plural(T.n,"valor calculado","valores calculados")+" · "+nRows()+" de "+LOTE_MAX+" filas");
+      $("lote-add").disabled = nRows()>=LOTE_MAX;
+      var ids = ["nominal","desc","precio","iibb","sgr","ivasgr","com","ivacom","dm","ivadm","neto","costos-ars"];
+      if(!T.n){
+        ids.forEach(function(x){ setText("lote-r-"+x, "—"); });
+        setText("lote-r-com-hint",""); setText("lote-k-plazo","—"); setText("lote-k-tea","—"); setText("lote-k-tna","—");
+        return;
+      }
+      var costos = T.iibb + T.sgr + T.ivaSgr + T.com + T.ivaCom + T.dm + T.ivaDm;
+      setText("lote-r-nominal", money(T.M)); setText("lote-r-desc", money(-T.desc)); setText("lote-r-precio", money(T.precio));
+      setText("lote-r-iibb", money(-T.iibb)); setText("lote-r-sgr", money(-T.sgr)); setText("lote-r-ivasgr", money(-T.ivaSgr));
+      setText("lote-r-com", money(-T.com)); setText("lote-r-ivacom", money(-T.ivaCom));
+      setText("lote-r-com-hint", T.minimos ? "Mínimo de "+money(p.minVend)+" aplicado en "+plural(T.minimos,"valor","valores") : "");
+      setText("lote-r-dm", money(-T.dm)); setText("lote-r-ivadm", money(-T.ivaDm));
+      setText("lote-r-neto", money(T.neto));
+      setText("lote-r-costos-ars", (usd && tc>0) ? "$ "+fmt2.format(-costos*tc) : "—");
+      var dProm = T.Md/T.M;
+      var per = cfg.perBase==="neto" ? (T.neto>0 ? (T.M-T.neto)/T.neto : NaN) : (T.M-T.neto)/T.M;
+      setText("lote-k-plazo", fmt0.format(Math.round(dProm))+" días");
+      setText("lote-k-tea", pct(Math.pow(1+per, 365/dProm)-1));
+      setText("lote-k-tna", pct(per*365/dProm));
+    }
+
+    // --- Eventos de la tabla ---
+    tbody.addEventListener("input", function(e){
+      var col = e.target.getAttribute("data-col"), tr = e.target.closest("tr");
+      if(col==="venc") diasDesdeFecha(tr); else if(col==="dias") fechaDesdeDias(tr);
+      render();
+    });
+    tbody.addEventListener("change", render);
+    tbody.addEventListener("focusout", function(e){
+      if(e.target.getAttribute("data-col")==="nom"){ var n = parseNum(e.target.value); if(!isNaN(n) && e.target.value.trim()!=="") e.target.value = fmt2.format(n); }
+    });
+    tbody.addEventListener("click", function(e){
+      var b = e.target.closest("[data-act]"); if(!b) return;
+      var tr = b.closest("tr");
+      if(b.getAttribute("data-act")==="dup"){ var nueva = addRow(rowData(tr), tr); if(nueva) q(nueva,"nom").focus(); }
+      else { tbody.removeChild(tr); if(!nRows()) addRow(); }
+      render();
+    });
+    // Pegado desde Excel: reparte filas y columnas a partir de la celda donde se pega
+    tbody.addEventListener("paste", function(e){
+      var txt = (e.clipboardData || window.clipboardData).getData("text");
+      if(!/[\t\n]/.test(txt.replace(/[\r\n]+$/,""))) return;
+      e.preventDefault();
+      var col0 = e.target.getAttribute("data-col"); if(col0==="dias") col0 = "venc";
+      var c0 = Math.max(COLS.indexOf(col0), 0), tr = e.target.closest("tr");
+      txt.replace(/[\r\n]+$/,"").split(/\r?\n/).forEach(function(linea){
+        if(!tr) tr = addRow();
+        if(!tr) return;
+        linea.split("\t").forEach(function(celda, j){
+          var col = COLS[c0+j]; if(!col) return;
+          celda = celda.trim();
+          if(col==="venc") setVenc(tr, celda);
+          else if(col==="nom"){ var n = parseNum(celda); q(tr,"nom").value = (!isNaN(n) && celda!=="") ? fmt2.format(n) : celda; }
+          else q(tr,col).value = celda;
+        });
+        tr = tr.nextElementSibling;
+      });
+      render();
+    });
+    Array.prototype.forEach.call(table.querySelectorAll("[data-modo]"), function(b){
+      b.addEventListener("click", function(){
+        var m = b.getAttribute("data-modo");
+        table.classList.toggle("mode-dias", m==="dias"); table.classList.toggle("mode-fecha", m!=="dias");
+        Array.prototype.forEach.call(table.querySelectorAll("[data-modo]"), function(x){ x.classList.toggle("on", x===b); });
+      });
+    });
+    $("lote-add").addEventListener("click", function(){ var tr = addRow(); if(tr) q(tr,"lib").focus(); render(); });
+
+    // --- Condiciones ---
+    function clearingDefault(){ $("lote-clearing").value = ctx().cfg.key==="cpd" ? "2" : "0"; }
+    function onOp(){
+      // Al cambiar la fecha de operación: por fecha se conservan los vencimientos; por días, los plazos
+      Array.prototype.forEach.call(tbody.children, function(tr){ if(modo()==="dias") fechaDesdeDias(tr); else diasDesdeFecha(tr); });
+      render();
+    }
+    opEl.addEventListener("input", onOp); opEl.addEventListener("change", onOp);
+    var inicial = {};
+    Array.prototype.forEach.call(page.querySelectorAll(".inputs input"), function(el){
+      if(el===opEl) return;
+      inicial[el.id] = (el.type==="checkbox") ? el.checked : el.value;
+      el.addEventListener("input", render); el.addEventListener("change", render);
+      if(el.type!=="checkbox") el.addEventListener("focus", function(){ el.select(); });
+      if(el.classList.contains("money")) el.addEventListener("blur", function(){ var n=parseNum(el.value); if(!isNaN(n)) el.value = fmt2.format(n); });
+    });
+    sel.addEventListener("change", function(){ clearingDefault(); render(); });
+    function reset(){
+      Object.keys(inicial).forEach(function(id){ var el=$(id); if(el.type==="checkbox") el.checked=inicial[id]; else el.value=inicial[id]; el.classList.remove("invalid"); });
+      opEl.value = todayISO(); clearingDefault();
+      tbody.innerHTML = ""; addRow();
+      render();
+    }
+    $("lote-btn-reset").addEventListener("click", reset);
+    $("lote-btn-print").addEventListener("click", function(){ window.print(); });
+    onFeriados.push(render);
+    LOTE.render = render;   // los parámetros se editan en las otras pestañas: se recalcula al volver
+    reset();
+  }
+
+  function buildDias(){
+    function r(label, id, hintId){ return '<tr><td>'+label+(hintId?'<span class="hint" id="'+hintId+'"></span>':"")+'</td><td class="r" id="'+id+'">—</td></tr>'; }
+    var fechas = '<section class="card"><div class="card-head"><h2>Fechas</h2><span class="role">Período a contar</span></div><div class="card-body">'
+      + '<div class="dias-msg" id="dias-msg" hidden></div>'
+      + '<div class="inputs">'
+      + '<div class="field"><label for="dias-ini">Fecha inicial</label><input type="date" id="dias-ini" min="1900-01-01" max="2999-12-31"><button class="link link-inline" type="button" data-hoy="dias-ini">Usar hoy</button></div>'
+      + '<div class="field"><label for="dias-fin">Fecha final</label><input type="date" id="dias-fin" min="1900-01-01" max="2999-12-31"><button class="link link-inline" type="button" data-hoy="dias-fin">Usar hoy</button></div>'
+      + '<div class="field field-wide"><label class="check"><input type="checkbox" id="dias-incl"> Incluir fecha inicial (+1 día)</label></div>'
+      + '</div>'
+      + '<div class="dias-range" id="dias-range"></div>'
+      + '<div class="send-plazo"><div class="s-label">Usar los días corridos como plazo en</div><div class="s-btns">'
+      + PAGES.map(function(p){ return '<button class="btn" type="button" data-plazo="'+p.key+'" disabled>'+p.tab+'</button>'; }).join("")
+      + '</div></div>'
+      + '</div></section>';
+
+    var resultado = '<section class="card"><div class="card-head"><h2>Resultado</h2><span class="role">Tiempo entre fechas</span></div><div class="card-body">'
+      + '<div class="total total-top"><span>Días corridos</span><span id="dias-r-corridos">—</span></div>'
+      + '<table class="breakdown">'
+      + '<tr><th>Concepto</th><th>Valor</th></tr>'
+      + r("Días hábiles (lun-vie)", "dias-r-lv", "dias-r-lv-hint")
+      + r("Días hábiles (lun-sáb)", "dias-r-ls", "dias-r-ls-hint")
+      + r("Tiempo", "dias-r-tiempo")
+      + r("Semanas", "dias-r-sem", "dias-r-sem-hint")
+      + r("Meses", "dias-r-mes")
+      + r("Años", "dias-r-anio")
+      + '</table>'
+      + '</div></section>';
+
+    return '<section class="page" id="page-dias">'
+      + '<div class="opbar"><div class="opbar-inner">'
+      + '<div class="op-badge">Hoy: <b>'+hoy+'</b></div>'
+      + '<div class="opbar-actions"><button class="btn" id="dias-btn-reset" type="button">Restablecer</button></div>'
+      + '</div></div>'
+      + '<main><div class="grid">'+fechas+resultado+'</div>'+feriadosPanel("dias-feriados")+'</main>'
+      + '<footer><p>Días corridos: todos los días del período. Días hábiles: de lunes a viernes (o de lunes a sábado), descontando los feriados cargados en la lista de esta página. Sin la opción «Incluir fecha inicial» se cuenta desde el día siguiente a la fecha inicial hasta la fecha final inclusive. Meses y años se expresan en meses calendario completos más la fracción del mes en curso. Cálculo de carácter orientativo.</p>'
+      + '<div class="logo-box" style="height:20px;max-width:none"><img class="logo-img" src="'+LOGO_LIGHT+'" alt="Dracma Investments"></div></footer>'
+      + '</section>';
+  }
+
+  function initDias(){
+    var ini = $("dias-ini"), fin = $("dias-fin"), incl = $("dias-incl"), msg = $("dias-msg");
+    var outs = ["corridos","lv","ls","tiempo","sem","mes","anio"], corridos = null;
+    var btns = document.querySelectorAll("[data-plazo]");
+    function vacio(texto){
+      outs.forEach(function(o){ setText("dias-r-"+o, "—"); });
+      setText("dias-r-lv-hint", ""); setText("dias-r-ls-hint", ""); setText("dias-r-sem-hint", ""); setText("dias-range", "");
+      msg.hidden = !texto; msg.textContent = texto || "";
+      corridos = null;
+      Array.prototype.forEach.call(btns, function(b){ b.disabled = true; });
+    }
+    function render(){
+      var a = parseISO(ini.value), b = parseISO(fin.value);
+      ini.classList.toggle("invalid", ini.value!=="" && a===null);
+      fin.classList.toggle("invalid", fin.value!=="" && b===null);
+      if(ini.value!=="" && a===null) return vacio("Fecha inicial inválida.");
+      if(fin.value!=="" && b===null) return vacio("Fecha final inválida.");
+      if(a===null || b===null) return vacio("");
+      if(b<a){ fin.classList.add("invalid"); return vacio("La fecha final debe ser igual o posterior a la fecha inicial."); }
+
+      var desde = incl.checked ? a : a+DAY;               // primer día contado
+      var n = Math.round((b-a)/DAY) + (incl.checked?1:0);  // días corridos
+      var esLV = function(d){ return d>=1 && d<=5; }, esLS = function(d){ return d>=1; };
+      var ferLV = feriadosEntre(desde, b, esLV), ferLS = feriadosEntre(desde, b, esLS);
+      var lv = contarDias(desde, b, esLV) - ferLV;
+      var ls = contarDias(desde, b, esLS) - ferLS;
+      var dif = difCalendario(a, incl.checked ? b+DAY : b);
+      var anios = Math.floor(dif.meses/12), mesesResto = dif.meses%12;
+      var partes = [];
+      if(anios) partes.push(plural(anios,"año","años"));
+      if(mesesResto) partes.push(plural(mesesResto,"mes","meses"));
+      if(dif.dias || !partes.length) partes.push(plural(dif.dias,"día","días"));
+      var tiempo = partes.length>1 ? partes.slice(0,-1).join(", ")+" y "+partes[partes.length-1] : partes[0];
+      var mesesDec = dif.meses + dif.dias/dif.base;
+
+      msg.hidden = true;
+      setText("dias-r-corridos", plural(n,"día","días"));
+      setText("dias-r-lv", fmt0.format(lv));
+      setText("dias-r-lv-hint", ferLV ? "Se descuentan "+plural(ferLV,"feriado","feriados") : "");
+      setText("dias-r-ls", fmt0.format(ls));
+      setText("dias-r-ls-hint", ferLS ? "Se descuentan "+plural(ferLS,"feriado","feriados") : "");
+      setText("dias-r-tiempo", tiempo);
+      setText("dias-r-sem", fmt2.format(n/7));
+      setText("dias-r-sem-hint", n>=7 ? plural(Math.floor(n/7),"semana","semanas")+(n%7 ? " y "+plural(n%7,"día","días") : "") : "");
+      setText("dias-r-mes", fmt2.format(mesesDec));
+      setText("dias-r-anio", fmt2.format(mesesDec/12));
+      $("dias-range").innerHTML = "Del <b>"+fechaLarga(a)+"</b> al <b>"+fechaLarga(b)+"</b>"+(incl.checked ? ", contando la fecha inicial." : ", sin contar la fecha inicial.");
+      corridos = n;
+      Array.prototype.forEach.call(btns, function(x){ x.disabled = !(n>0); });
+    }
+    function reset(){ ini.value = todayISO(); fin.value = ""; incl.checked = false; render(); }
+
+    [ini, fin, incl].forEach(function(el){ el.addEventListener("input", render); el.addEventListener("change", render); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hoy]"), function(b){
+      b.addEventListener("click", function(){ $(b.getAttribute("data-hoy")).value = todayISO(); render(); });
+    });
+    // Lleva los días corridos al plazo (vendedor y comprador) de la calculadora elegida
+    Array.prototype.forEach.call(btns, function(b){
+      b.addEventListener("click", function(){
+        if(!(corridos>0)) return;
+        var k = b.getAttribute("data-plazo");
+        ["-v-plazo","-c-plazo"].forEach(function(suf){
+          var el = $(k+suf); if(!el) return;
+          el.value = String(corridos);
+          el.dispatchEvent(new Event("input", {bubbles:true}));
+        });
+        showPage(k);
+      });
+    });
+    $("dias-btn-reset").addEventListener("click", reset);
+    onFeriados.push(render);
+    reset();
+  }
+
+  /* =====================================================================
      NAVEGACIÓN E IMPRESIÓN
      ===================================================================== */
   function showPage(key){
-    PAGES.forEach(function(cfg){
+    ALL_PAGES.forEach(function(cfg){
       var on = cfg.key===key;
       $("page-"+cfg.key).classList.toggle("active", on);
-      if(on){ $("page-title").textContent = cfg.title; $("page-subtitle").textContent = cfg.subtitle; }
+      if(on){ $("page-title").textContent = cfg.title; $("page-subtitle").textContent = cfg.subtitle; if(cfg.render) cfg.render(); }
     });
     Array.prototype.forEach.call(document.querySelectorAll(".page-tab"), function(t){ t.classList.toggle("active", t.getAttribute("data-page")===key); });
     try{ history.replaceState(null,"","#"+key); }catch(e){}
@@ -662,9 +1258,12 @@ footer p{font-size:10.5px;color:var(--g2);line-height:1.55;max-width:860px;}
   /* =====================================================================
      ARRANQUE
      ===================================================================== */
-  $("tabs").innerHTML = PAGES.map(function(cfg){ return '<button class="page-tab" type="button" data-page="'+cfg.key+'">'+cfg.tab+'</button>'; }).join("");
-  $("pages").innerHTML = PAGES.map(buildPage).join("");
+  $("tabs").innerHTML = ALL_PAGES.map(function(cfg){ return '<button class="page-tab" type="button" data-page="'+cfg.key+'">'+cfg.tab+'</button>'; }).join("");
+  $("pages").innerHTML = PAGES.map(buildPage).join("") + buildLote() + buildDias();
   PAGES.forEach(initPage);
+  initLote();
+  initDias();
+  initFeriadosPanels();
   Array.prototype.forEach.call(document.querySelectorAll(".page-tab"), function(t){ t.addEventListener("click", function(){ showPage(t.getAttribute("data-page")); }); });
   var h = (location.hash || "").replace("#","");
   showPage($("page-"+h) ? h : PAGES[0].key);
